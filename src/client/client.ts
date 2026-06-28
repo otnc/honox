@@ -45,7 +45,8 @@ export const createClient = async <E = Node>(options?: ClientOptions<E>) => {
         ...import.meta.glob('/app/**/$*.tsx'),
       },
       [
-        /\/[a-zA-Z0-9-]+\.tsx$/, // /app/islands/**/*.tsx
+        // /app/islands/**/*.tsx (allow dots in the file name, e.g. `create-project.form.tsx`)
+        /^\/app\/islands\/(?:.+\/)?[a-zA-Z0-9-][^/]*\.tsx$/,
         /\/_[a-zA-Z0-9-]+\.island\.tsx$/, // /app/**/_*.island.tsx
         /\/\$[a-zA-Z0-9-]+\.tsx$/, // /app/**/$*.tsx
       ]
