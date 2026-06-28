@@ -4,6 +4,7 @@ describe('matchIslandComponentId', () => {
   describe('match', () => {
     const paths = [
       '/islands/counter.tsx',
+      '/islands/create-project.form.tsx',
       '/islands/directory/counter.tsx',
       '/routes/$counter.tsx',
       '/routes/directory/$counter.tsx',
