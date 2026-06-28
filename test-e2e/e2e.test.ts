@@ -48,6 +48,18 @@ test('test counter - island in anywhere', async ({ page }) => {
   await page.getByText('Count: 6').click()
 })
 
+test('test counter - island with a dot in the file name', async ({ page }) => {
+  await page.goto('/interaction/dotted')
+  await page.waitForSelector('body[data-client-loaded]')
+
+  const container = page.locator('id=dotted')
+  await container.getByText('DottedCount: 5').click()
+  await container.getByRole('button', { name: 'Dotted Increment' }).click({
+    clickCount: 1,
+  })
+  await container.getByText('DottedCount: 6').click()
+})
+
 test('children - sync', async ({ page }) => {
   await page.goto('/interaction/children')
   await page.waitForSelector('body[data-client-loaded]')
